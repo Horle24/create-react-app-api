@@ -1,0 +1,127 @@
+.user-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+}
+
+.user-list-container h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+}
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.user-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 15px;
+  padding: 25px;
+  color: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.user-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+}
+
+.user-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.user-card h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.4rem;
+  color: #fff;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 10px;
+}
+
+.username {
+  font-style: italic;
+  color: #e0e0e0;
+  margin: 0 0 15px 0;
+  font-size: 0.9rem;
+}
+
+.user-info, .address, .company {
+  margin-bottom: 15px;
+}
+
+.user-info p, .address p, .company p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.user-info strong, .address strong, .company strong {
+  color: #feca57;
+}
+
+.catchphrase {
+  font-style: italic;
+  color: #e0e0e0;
+  margin-top: 5px !important;
+}
+
+.address p:not(:first-of-type) {
+  margin-left: 15px;
+  font-size: 0.85rem;
+}
+
+.loading, .error {
+  text-align: center;
+  font-size: 1.2rem;
+  padding: 50px;
+  color: #2c3e50;
+}
+
+.error {
+  color: #e74c3c;
+}
+
+.loading {
+  color: #3498db;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .users-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .user-list-container {
+    padding: 10px;
+  }
+  
+  .user-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-list-container h1 {
+    font-size: 2rem;
+  }
+  
+  .user-card h2 {
+    font-size: 1.2rem;
+  }
+}
